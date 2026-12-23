@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鳴鐘巡者 · 關主②–④ 設計選項（平塗卡通）</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; padding: 20px 24px 40px; background: #1b1424; color: #eadff0; font: 14px/1.5 system-ui, -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; }
+    h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: 0.04em; }
+    .sub { color: #b6a6c4; margin: 0 0 12px; max-width: 1320px; }
+    .bar { display: flex; gap: 8px; margin-bottom: 14px; }
+    button { background: #2e2340; color: #eadff0; border: 1px solid #5a4a72; border-radius: 6px; padding: 5px 12px; font: inherit; cursor: pointer; }
+    button:hover { background: #3c2e54; }
+    section { display: flex; gap: 16px; margin: 0 0 20px; align-items: flex-start; }
+    .head { width: 200px; flex: none; }
+    .head h2 { margin: 0 0 2px; font-size: 18px; }
+    .head p { margin: 0 0 8px; color: #b6a6c4; font-size: 12px; }
+    .stage { color: #b6a6c4; font-size: 12px; }
+    .stage canvas { display: block; border-radius: 4px; box-shadow: 0 0 0 1px #4a3a5e; margin-top: 3px; }
+    .row { display: flex; gap: 14px; }
+    figure { margin: 0; width: 420px; }
+    figure canvas { display: block; border-radius: 6px; box-shadow: 0 0 0 1px #4a3a5e, 0 8px 24px rgba(0,0,0,0.4); }
+    figcaption { padding: 7px 2px 0; }
+    .name { font-size: 16px; font-weight: 700; }
+    .name b { color: #ffc27a; margin-right: 6px; }
+    .note { margin: 2px 0 0; color: #d8cce2; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>關主 ②–④ 設計選項 — 平塗卡通（C）</h1>
+  <p class="sub">每位關主 3 個原創方向，剪影、服裝、配色都不同。每格都是手機橫向畫面裡的實際大小（遊戲比例 0.72），左邊是已完成的巡者，右邊是關主，循環播放：待機 → 招牌攻擊的預警（亮光）→ 出招。預警位置都跟遊戲判定一致：羽＝燈桿尖、鳴＝持弓手、磐山＝額頭礦石。左側是該島舞台的平塗縮圖。請選一個（或混搭，例如「羽-B 的衣服＋羽-A 的配色」）。</p>
+  <div class="bar"><button id="pause">❚❚ 暫停</button><button id="slow">速度：1×</button><button id="tell">停在預警</button></div>
+  <div id="board"></div>
+  <script type="module" src="bosses.js"></script>
+</body>
+</html>

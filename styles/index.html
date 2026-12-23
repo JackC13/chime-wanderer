@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鳴鐘巡者 · 美術風格樣板</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; padding: 22px 26px 40px; background: #1b1424; color: #eadff0; font: 14px/1.55 system-ui, -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; }
+    h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: 0.04em; }
+    .sub { color: #b6a6c4; margin: 0 0 14px; max-width: 1200px; }
+    .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    button { background: #2e2340; color: #eadff0; border: 1px solid #5a4a72; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+    button:hover { background: #3c2e54; }
+    .board { display: flex; flex-wrap: wrap; gap: 22px; }
+    figure { margin: 0; width: 844px; }
+    canvas { display: block; width: 844px; height: 390px; border-radius: 6px; box-shadow: 0 0 0 1px #4a3a5e, 0 10px 30px rgba(0,0,0,0.45); }
+    figcaption { padding: 10px 2px 0; }
+    .name { font-size: 18px; font-weight: 700; }
+    .name b { display: inline-block; min-width: 1.6em; color: #ffc27a; }
+    .name small { font-weight: 400; color: #b6a6c4; font-size: 13px; margin-left: 6px; }
+    .note { margin: 4px 0 0; color: #d8cce2; }
+    .meter { color: #8f7fa2; font-size: 12px; margin-top: 3px; }
+    .rec { margin-top: 26px; max-width: 1200px; padding: 12px 16px; border-left: 3px solid #ffc27a; background: #241b30; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>《鳴鐘巡者》美術風格樣板 — 三個原創方向</h1>
+  <p class="sub">每格 844×390 = 手機橫向畫面的實際大小，角色是遊戲內的實際比例（巡者 礪岩流 vs ① 石階匠・岩伯，潮腳）。循環：待機 → 巡者「崩岩」命中（停頓、閃白、震動、打擊火花）→ 岩伯「直拳」亮光預警 → 巡者格擋（格擋火花）。三種風格共用遊戲現有的骨架與姿勢表，只換「皮」；全部 Canvas 2D 程式繪製，沒有任何圖檔。</p>
+  <div class="bar">
+    <button id="zoom"></button>
+    <button id="px"></button>
+    <button id="speed">速度：1×</button>
+    <button id="pause">❚❚ 暫停</button>
+    <button id="hitframe">停在命中格</button>
+  </div>
+  <div class="board">
+    <figure>
+      <canvas id="pixel"></canvas>
+      <figcaption>
+        <div class="name"><b>A</b>街機像素 <small>精細像素格鬥風</small></div>
+        <p class="note">成本最高：用本頁「骨架→程式像素化」做完 5 角色 × 約 33 套動作約 3–4 週，要達到 90 年代街機逐格手修的品質則是上千張手繪格，不現實；手機上可預烘成圖集、執行時只剩 drawImage，最省電，但實際鏡頭下角色只有約 50 像素高，要街機感得把鏡頭拉近（場地變窄）。</p>
+        <div class="meter">本機每幀繪製 ≈ <span data-ms="pixel">–</span> ms（含每幀即時像素化；預烘後趨近 0）</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <canvas id="ink"></canvas>
+      <figcaption>
+        <div class="name"><b>B</b>墨染剪影 <small>水墨剪影風</small></div>
+        <p class="note">成本最低：直接沿用現有火柴人骨架與姿勢表，只換筆刷繪製器與每角色 3–4 種墨色，5 角色全套約 3–5 天；手機上中等（筆刷邊緣多邊形較多、背景需快取），中階機 60fps 沒問題。</p>
+        <div class="meter">本機每幀繪製 ≈ <span data-ms="ink">–</span> ms</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <canvas id="cel"></canvas>
+      <figcaption>
+        <div class="name"><b>C</b>平塗卡通 <small>平塗卡通風</small></div>
+        <p class="note">成本中等：沿用骨架，每角色設計一套服裝部件 + 一個陰影色，5 角色全套約 1.5–2 週，之後加動作只要加姿勢；手機上最穩（純色填色 + 描邊，路徑少），低階機也能 60fps。</p>
+        <div class="meter">本機每幀繪製 ≈ <span data-ms="cel">–</span> ms</div>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="rec" id="rec"><b>建議：C 平塗卡通為主線。</b>手機實際比例下它最清楚（粗描邊在 50–60px 高的角色上仍讀得出動作與預警）、效能最穩、成本中等，且沿用現有骨架，之後加關主只是加部件。若 Jack 想要「KOF 那種感覺」，A 用同一套骨架就能程式生成像素角色（不必逐格手繪），但要接受鏡頭拉近（按「鏡頭」切換看差別）；B 最快、最有個性，適合當過場或「鐘聲回憶」畫面的點綴。</div>
+  <script type="module" src="board.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鳴鐘巡者 · 剪紙皮影 角色重新設計</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; padding: 22px 26px 40px; background: #1d140f; color: #f0e2cc; font: 14px/1.55 system-ui, -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; }
+    h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: 0.04em; }
+    h2 { margin: 26px 0 10px; font-size: 18px; }
+    .sub { color: #c9b393; margin: 0 0 14px; max-width: 1710px; }
+    .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    button { background: #3a2618; color: #f0e2cc; border: 1px solid #6e4a2e; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+    button:hover { background: #4a3020; }
+    .row { display: flex; flex-wrap: wrap; gap: 20px; }
+    figure { margin: 0; width: 844px; }
+    canvas { display: block; border-radius: 6px; box-shadow: 0 0 0 1px #5a3a24, 0 10px 30px rgba(0,0,0,0.5); }
+    figcaption { color: #a8916f; font-size: 12px; padding-top: 4px; }
+    .h { color: #7fd6cc; } .b { color: #ffb07a; }
+    .ideas { max-width: 1710px; } .ideas p { margin: 6px 0 0; }
+    .meter { color: #8f7a5e; font-size: 12px; margin-top: 4px; }
+    .rec { margin-top: 28px; max-width: 1690px; padding: 12px 16px; border-left: 3px solid #ffb07a; background: #2a1c12; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>《鳴鐘巡者》剪紙皮影 —— 角色重新設計（巡者 × 3、① 石階匠・岩伯 × 3）</h1>
+  <p class="sub">選定 E 剪紙皮影之後的第一步：不再是「平塗方塊 + 幾個圓點」，而是真的皮影工藝語言 —— 每段肢體是一片獨立的染色皮片，關節打銅鉚釘；身上大片鏤空（雲紋、浪紋、冰裂岩紋、鐘紋、回紋、錢紋），半透明染料層層相疊處顏色變深；皮片邊緣有鋸齒／荷葉邊，透出燈光的邊緣光與皮紋；偶離幕一指寬，在紙幕上投出柔和影子，底下三根操桿。全部 Canvas 2D 程式繪製：花紋由可重用的程序化函式（樣條外形、裝飾邊、鏤空圖樣）生成，每片皮只在載入時烘焙一次到離屏畫布，每幀只是把烘好的皮片貼到遊戲骨架上。動作循環同前：待機 → 巡者「崩岩」命中 → 岩伯「直拳」預警 → 巡者格擋。遊戲本身沒有改動。</p>
+  <div class="bar">
+    <button id="speed">速度：1×</button>
+    <button id="pause">❚❚ 暫停</button>
+    <button id="hitframe">停在命中格</button>
+    <button id="guardframe">停在格擋格</button>
+  </div>
+  <div id="board"></div>
+  <div class="rec" id="rec"><b>建議：巡者選方案一「潮紋行者」，岩伯選方案一「階石老匠」。</b>斗笠寬簷 + 開衩長衫在手機實際比例下剪影最好認（帽子三角形一眼就是主角），衫擺跟著兩腿各自擺動，最有「被操縱的皮偶」那種好看的動態；浪紋、青海波直接呼應潮腳與海。岩伯的「圍裙下擺剪成三級石階」本身就是名字（石階匠），桶形胸膛 + 雲捲白鬍子遠看就是老師傅，木槌與草綁腿補足職業感。方案二（礪甲少俠／背階石翁）最有份量但層疊多、手機上偏暗；方案三（鐘衣行者／鑿山力士）最戲劇化，鑿山力士的倒三角剪影很適合當後期的 ④ 磐山參考。三套可以混搭 —— 例如潮紋行者的斗笠 + 鐘衣行者的鐘形斗篷。<br><br>
+<b>套用到全部角色 / 關卡 / UI 的計畫（約 10–11 個工作天）：</b>① 把 pkit 移進 src/（皮片快取依解析度烘焙、視窗縮放時重烘），render.js 依 look.puppet 走皮影繪製，命中閃白／預警燈光／殘影／停頓接上 —— 1 天。② 巡者 + 岩伯定稿：逐招檢查所有姿勢（倒地、翻滾、蹲、勝利）皮片接縫與鉚釘位置，手機實測效能 —— 1.5 天。③ 羽（燈桿 + 紙燈籠）、鳴（短弓 + 鈴弦）、磐山（礦工裝備）各出一版設計給 Jack 看再定稿 —— 2.5 天。④ 四個關卡重做成燈照紙幕 + 多層剪紙（潮腳、霧港、高塔、採石島）與過場 —— 2.5 天。⑤ UI：血條／氣條做成雕花皮條、觸控鍵做成剪紙圓章、標題與結局畫面 —— 1.5 天。⑥ 打擊特效：紙花爆點、燈光閃、完美格擋／閃避的剪紙效果 —— 1 天。<br><br><b>效能實測（本機 Chrome，devicePixelRatio 2）：</b>每格遊戲畫面（舞台 + 兩隻偶 + 特效）送出繪製 ≈ 0.1 ms；含強制 GPU 同步讀回的保守值 2.6–4.9 ms，3× 近看 2.7–3.0 ms。每套設計的皮片只在載入時烘一次，約 11–17 ms。可用 <code>?bench</code> 重測。</div>
+  <script>window.__errors = []; addEventListener('error', (e) => { window.__errors.push(String(e.message)); document.title = 'ERR ' + e.message; });</script>
+  <script type="module" src="pboard.js"></script>
+</body>
+</html>

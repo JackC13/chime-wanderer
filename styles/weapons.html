@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鳴鐘巡者 · 主手招式板</title>
+  <style>
+    html, body { margin: 0; background: #1d140f; color: #f0e2cc; font: 13px/1.4 system-ui, "PingFang TC", sans-serif; }
+    h1 { font-size: 15px; margin: 8px 12px; } h2 { font-size: 14px; margin: 14px 12px 4px; color: #ffb07a; }
+    .row { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px; }
+    figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
+    figcaption { font-size: 11px; color: #cdb48a; }
+    canvas { background: #f3dfb8; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>主手招式板 — 每招：起手 / 擊出 / 收招 (src/poses.js MOVE_POSES，src/doll.js 雙手握持)。?w=staff|polearm|blade</h1>
+  <div id="out"></div>
+  <script type="module">
+    import { CONFIG as C } from '../src/config.js';
+    import { targetPose } from '../src/poses.js';
+    import { newJoints, solveInto } from './old/cel.js';
+    import { outfitPlates, makeLayer, drawDoll } from '../src/doll.js';
+    import { playerDef } from '../src/equip.js';
+    const q = new URLSearchParams(location.search), only = q.get('w');
+    const SETS = [['staff', 'stick'], ['polearm', 'podao'], ['blade', 'chop']].filter(([k]) => !only || k === only);
+    const K = Number(q.get('k')) || 1, W = 190 * K, H = 210 * K, mv = q.get('m');
+    const out = document.getElementById('out');
+    for (const [ms, id] of SETS) {
+      const def = playerDef({ main: id }), outfit = def.outfit;
+      const h = document.createElement('h2'); h.textContent = `${C.movesets[ms].style}（${ms}）`; out.appendChild(h);
+      const row = document.createElement('div'); row.className = 'row'; out.appendChild(row);
+      const names = [...Object.values(def.actions), def.counterMove];
+      for (const k of Object.keys(def.moves)) if (k !== 'dive' && !names.includes(k)) names.push(k);
+      for (const name of names.filter((n) => !mv || n === mv)) {
+        const m = def.moves[name], st = m.startup + (m.tell || 0);
+        const frames = m.vault ? [m.vault.at, st - 6, st + 3, st + 10] : m.multi ? [Math.round(st * 0.6), st + 1, st + 6, st + 11] : [Math.round(st * 0.65), st - 1, st + 2, st + m.active + Math.round(m.recovery * 0.5)];
+        for (const mf of frames) {
+          const cv = document.createElement('canvas'), dpr = 2; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+          const g = cv.getContext('2d'), k = K * dpr, layer = makeLayer(k);
+          const f = { state: 'attack', move: m, mf, def, age: 0, ctrl: {}, facing: 1 };
+          const pose = targetPose(f), J = solveInto(pose, 1, newJoints());
+          const lift = m.vault && mf > m.vault.at ? 60 : 0;
+          g.setTransform(k, 0, 0, k, 70 * k, (H / K - 14 - lift) * k);
+          // hitbox (active frames) for reference
+          if (mf > st && mf <= st + m.active) { g.fillStyle = 'rgba(220,40,40,0.18)'; g.fillRect(m.hitbox.x, m.hitbox.y, m.hitbox.w, m.hitbox.h); }
+          drawDoll(g, layer, outfitPlates(outfit, k), J, 1, 0, 0, { rods: false, shadow: false });
+          g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = 'rgba(90,50,24,0.5)'; g.fillRect(0, (H / K - 14) * k, cv.width, 2);
+          const fig = document.createElement('figure'), cap = document.createElement('figcaption');
+          cap.textContent = `${m.name} f${mf}`; fig.append(cv, cap); row.appendChild(fig);
+        }
+      }
+    }
+    window.__ready = true;
+  </script>
+</body>
+</html>

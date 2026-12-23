@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#120605">
+  <link rel="icon" href="data:,">
+  <title>鳴鐘巡者</title>
+  <link rel="stylesheet" href="src/ui.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="equip" class="scr" hidden>
+    <header>
+      <button id="eqBack" class="bt">標題</button>
+      <div class="ttl"><b>出戰裝備</b><span id="eqStage"></span></div>
+      <div id="eqFe" class="purse"></div>
+    </header>
+    <main>
+      <section class="stagebox"><canvas id="eqView"></canvas><div id="eqTry" class="try"></div><div id="eqStats" class="stats"></div></section>
+      <section class="panel">
+        <nav id="eqTabs" class="tabs"></nav>
+        <div class="pbody">
+          <div id="eqSlots" class="slots"></div>
+          <div id="eqOpts" class="opts"></div>
+          <div id="eqShop" class="shop" hidden></div>
+          <div id="eqCh" class="chl" hidden></div>
+          <div id="eqSet" hidden></div>
+        </div>
+        <div class="acts"><button id="eqRand" class="bt">隨機</button><button id="eqGo" class="bt lit">出戰</button></div>
+        <div class="keys"></div>
+      </section>
+    </main>
+    <div id="eqToast" class="toast"></div>
+  </div>
+  <div id="reward" class="veil" hidden>
+    <div class="card">
+      <div class="head"><h2 id="rwTitle"></h2><p id="rwSub"></p></div>
+      <div class="rwbody">
+        <div id="rwDrops" class="rwdrops"></div>
+        <div class="rwright">
+          <ul id="rwPay" class="pay"></ul>
+          <div id="rwTot" class="tot"></div>
+          <div id="rwCh" class="rwch"></div>
+        </div>
+      </div>
+      <p id="rwTip" class="tip" hidden></p>
+      <div class="btns"><button id="rwAlt" class="bt" hidden>回標題</button><button id="rwGo" class="bt lit"></button></div>
+    </div>
+  </div>
+  <div id="run" class="veil" hidden>
+    <div class="card">
+      <div class="head"><h2 id="rnTitle"></h2><p id="rnSub"></p></div>
+      <div id="rnRoute" class="route"></div>
+      <div id="rnHp" class="rnhp"></div>
+      <h5 id="rnAsk"></h5>
+      <div id="rnPick" class="rnpick"></div>
+      <ul id="rnPay" class="pay" hidden></ul>
+      <div id="rnHand" class="rnhand"></div>
+      <div id="rnNext" class="rnnext"></div>
+      <div class="btns" id="rnBtns" hidden><button id="rnAlt" class="bt">回標題</button><button id="rnGo" class="bt lit">再闖一次</button></div>
+    </div>
+  </div>
+  <div id="help" class="scr" hidden>
+    <header><button id="hpBack" class="bt">返回</button><div class="ttl"><b>操作說明</b></div></header>
+    <div id="hpBody" class="hpbody"></div>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鳴鐘巡者 · 古典小說 × 皮影 角色方案</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; padding: 22px 26px 40px; background: #1d140f; color: #f0e2cc; font: 14px/1.55 system-ui, -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; }
+    h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: 0.04em; }
+    h2 { margin: 26px 0 10px; font-size: 18px; }
+    .sub { color: #c9b393; margin: 0 0 14px; max-width: 1710px; }
+    .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    button { background: #3a2618; color: #f0e2cc; border: 1px solid #6e4a2e; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+    button:hover { background: #4a3020; }
+    .row { display: flex; flex-wrap: wrap; gap: 20px; }
+    figure { margin: 0; width: 844px; }
+    canvas { display: block; border-radius: 6px; box-shadow: 0 0 0 1px #5a3a24, 0 10px 30px rgba(0,0,0,0.5); }
+    figcaption { color: #a8916f; font-size: 12px; padding-top: 4px; }
+    .h { color: #7fd6cc; } .b { color: #ffb07a; }
+    .ideas { max-width: 1710px; } .ideas p { margin: 6px 0 0; }
+    .meter { color: #8f7a5e; font-size: 12px; margin-top: 4px; }
+    .src { color: #a8916f; font-size: 12px; } h2 small { font-weight: 400; color: #a8916f; font-size: 13px; } #heroes p { margin: 6px 0 0; max-width: 1710px; }
+    .rec { margin-top: 28px; max-width: 1690px; padding: 12px 16px; border-left: 3px solid #ffb07a; background: #2a1c12; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>《鳴鐘巡者》古典小說 × 剪紙皮影 —— 巡者與四位關主各 2 個方案</h1>
+  <p class="sub">取材《水滸傳》《三國演義》《西遊記》：只用小說原文裡的描寫（兵器、衣著、外號、名場面）和傳統皮影 / 戲曲臉譜語言，不參考任何現代遊戲、電影、漫畫的造型。每位關主仍保留原本的招式與預警 —— 每格循環：巡者「崩岩」命中 → 關主出自己的招（① 直拳、② 突刺、③ 射 / 擲、④ 崩岩）連同預警亮光 → 巡者格擋。每個區塊用該關的島嶼紙幕：潮腳、霧港、高塔、採石島。<br>
+  <b>針對上一版在實際比例下的問題：</b>鏤空改成「每片皮只開一兩個大洞」（≥4 單位，60–90px 的人物上仍看得到），邊線加粗、皮料更不透明；每隻偶先在自己的圖層裡疊好（前片蓋住後片，不再互相相乘變黑），整隻再以半透明皮影的方式疊到燈幕上；臉譜用大塊色面（白眼斑、黑眉、紅頰），小尺寸也讀得出。人物畫大 12%（鏡頭不動；正式套用時碰撞盒同步放大，或改用跟隨鏡頭）。遊戲本身沒有改動。</p>
+  <div class="bar">
+    <button id="speed">速度：1×</button>
+    <button id="pause">❚❚ 暫停</button>
+    <button id="hitframe">停在命中格</button>
+    <button id="tellframe">停在關主預警格</button>
+  </div>
+  <h2>巡者（玩家・礪岩流）</h2>
+  <div id="heroes"></div>
+  <div id="board"></div>
+  <div class="rec" id="rec"><b>我的選擇：</b>巡者 <b>A 打虎行者（武松）</b>、① <b>A 花和尚（魯智深）</b>、② <b>A 浪子燕青</b>、③ <b>B 瓊英飛石</b>、④ <b>B 燕人張翼德（張飛）</b>。<br>
+理由：武松「空手打虎」就是礪岩流的拳頭，而且是普通人的英雄，最適合當沒有名字的巡者；石猴行者很有魅力，但孫悟空太有名，主角變成「另一個悟空」會搶走世界觀，留給隱藏角色或第 7 關更好。魯智深的「三拳」和岩伯的直拳一模一樣，背上禪杖、戒疤、落腮鬍在小尺寸最好認。燕青「只閃不接」的相撲正是羽的後撤反擊，元宵提燈又把燈籠合理化；趙雲很帥，但「槍」和「燈」放在一起沒有故事。瓊英保留鳴的少女身份、飛石比弓箭更好做彈道，雙雉雞翎是全場最強剪影；花榮可以留作第 5 關汐的參考。張飛「喝斷當陽橋」直接給震地一個典故，黑臉白蝶眼在 60px 仍然清楚；牛魔王的牛頭也很好，但和石猴同出西遊，搭配武松時風格比較一致的是三國／水滸。<br>
+<b>注意：</b>這一版把水滸與三國人物放進原創的「蒼汐群島」，名字建議只當「取材」，遊戲內仍用原創名字（例如「行者・巡」、「石階僧・岩伯」），避免和其他以這些人物為名的作品撞名；造型只取小說原文與傳統臉譜。<br>
+<b>效能（本機 Chrome，DPR 2）：</b>每格遊戲畫面送出繪製 ≈ 0.2 ms，含強制 GPU 同步讀回的保守值 2.4–2.9 ms；3× 近看 2.8–3.1 ms。每隻偶多一次圖層合成，換來疊片不再變黑。可加 <code>?pause&amp;t=2.85</code> 停在關主預警格。</div>
+  <script>window.__errors = []; addEventListener('error', (e) => { window.__errors.push(String(e.message)); document.title = 'ERR ' + e.message; });</script>
+  <script type="module" src="cboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+<!-- 試聽: the three pieces of ?show=1, played by the very code the fight uses (src/show/music.js). About 45 s each:
+     intro, full fight, somebody nearly down, the last blow. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#160906">
+  <link rel="icon" href="data:,">
+  <title>鳴鐘巡者・配樂試聽</title>
+  <style>
+    *{box-sizing:border-box;margin:0}
+    body{min-height:100vh;min-height:100dvh;background:#160906 radial-gradient(120% 60% at 50% 0,#4a1f0f,#160906 70%) no-repeat;color:#ffe9c4;font-family:"Noto Serif TC","Songti TC",serif;padding:max(22px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;max-width:520px;margin:0 auto}
+    h1{font-size:26px;letter-spacing:.06em;text-align:center}
+    .lead,.foot{font-size:16px;line-height:1.6;color:#dcbc8e;text-align:center}
+    button{font:inherit;color:inherit;text-align:left;width:100%;min-height:128px;padding:16px 18px;border:2px solid #a8672c;border-radius:14px;background:#2c130a;display:grid;grid-template-columns:62px 1fr;gap:4px 16px;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+    button:focus-visible{outline:3px solid #ffd95e;outline-offset:3px}
+    button.on{background:#5a2410;border-color:#ffd070}
+    .ic{grid-row:span 3;width:62px;height:62px;border-radius:50%;background:#e9a83a;position:relative}
+    .ic::after{content:"";position:absolute;left:23px;top:17px;border:solid transparent;border-width:14px 0 14px 22px;border-left-color:#2a1008}
+    .on .ic::after{left:19px;top:19px;border:0;width:24px;height:24px;background:#2a1008}
+    b{font-size:23px;font-weight:700}
+    .d{font-size:16px;line-height:1.45;color:#e2c498}
+    .s{font-size:15px;color:#ffd070;min-height:22px;font-variant-numeric:tabular-nums}
+    .bar{grid-column:1/-1;height:6px;border-radius:3px;background:#120604;overflow:hidden;margin-top:6px}
+    .bar i{display:block;height:100%;width:100%;background:#ffc652;transform:scaleX(0);transform-origin:0 50%}
+  </style>
+</head>
+<body>
+  <h1>配樂試聽</h1>
+  <p class="lead">三首都是為遊戲寫的原創曲，每首約 45 秒：<br>開場 → 對打 → 快見底 → 最後一擊</p>
+  <main id="list" style="display:contents"></main>
+  <p class="foot">再按一次就停。沒有聲音的話，請關掉手機的靜音，再把音量調大。</p>
+  <script type="module">
+    import { Music, PIECES } from './src/show/music.js';
+    const WHAT = { 1: '大鑼、鐃鈸、板鼓互相接話，幾乎沒有旋律', 2: '很慢的大鼓、低音弦，中間留白，偶爾一聲鐘', 3: '重拍和貝斯，琵琶帶主旋律，笛子跟上' }, NUM = { 1: '一', 2: '二', 3: '三' };
+    const LOW = 26, END = 40, PART = { intro: '開場', full: '對打', low: '快見底' }, list = document.getElementById('list'), UI = {};
+    for (const k in PIECES) { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<span class="ic"></span><b>${NUM[k]}　${PIECES[k].name}</b><span class="d">${WHAT[k]}</span><span class="s"></span><span class="bar"><i></i></span>`; b.onclick = () => (cur === k ? stop() : play(k)); list.append(b); UI[k] = { b, s: b.querySelector('.s'), i: b.querySelector('i') }; }
+    let ctx = null, M = null, cur = null, t0 = 0, over = 0, len = 45;
+    function band() {                             // one band for the page; the instruments are made as soon as it is there
+      if (M) return; const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC(); const out = ctx.createGain(), lim = ctx.createDynamicsCompressor(); out.gain.value = 0.95; lim.threshold.value = -2; lim.ratio.value = 12; lim.attack.value = 0.002; out.connect(lim).connect(ctx.destination); M = new Music(ctx, out); for (const k in PIECES) M.pick(k); M.pick(0);
+    }
+    function show(k, text, u) { const q = UI[k]; q.s.textContent = text; q.i.style.transform = `scaleX(${u})`; }
+    function stop() { if (!cur) return; M.cut(0.08); UI[cur].b.classList.remove('on'); UI[cur].b.setAttribute('aria-pressed', 'false'); show(cur, '', 0); cur = null; }
+    function play(k) { band(); stop(); ctx.resume(); cur = k; M.pick(k); M.rewind(); t0 = over = 0; UI[k].b.classList.add('on'); UI[k].b.setAttribute('aria-pressed', 'true'); show(k, '調音中…', 0); }
+    function frame() {
+      requestAnimationFrame(frame); if (!cur || ctx.state !== 'running') return; const now = ctx.currentTime;
+      if (!t0) { if (!M.ready()) return; t0 = now; }
+      const t = now - t0; if (!over) {
+        if (t < END) M.run(true, t > LOW ? 2 : 1, 0.25);
+        else while (M.at < now + 0.25) { if (M.k % 16 === 0) { over = M.at; len = over - t0 + PIECES[cur].ko.len; M.finish(over); break; } M.at += M.step(M.at); }      // the last blow falls on a bar line
+      }
+      const all = over ? len : 45, u = Math.min(1, t / all); if (over && t >= len) return stop();
+      show(cur, `${over && now >= over ? '最後一擊' : PART[M.sec]}　${Math.floor(t)} / ${Math.round(all)} 秒`, u);
+    }
+    frame(); document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+    addEventListener('load', () => setTimeout(band, 200));
+    window.__music = () => ({ cur, sec: M?.sec, on: M?.on, over, len, t: cur && t0 ? ctx.currentTime - t0 : 0, state: ctx?.state });
+  </script>
+</body>
+</html>

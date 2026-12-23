@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>鳴鐘巡者 · 平民巡者 紙娃娃</title>
+  <style>
+    :root { color-scheme: dark; --bg: #1d140f; --ink: #f0e2cc; --mute: #a8916f; --line: #5a3a24; --acc: #ffb07a; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; -webkit-tap-highlight-color: transparent; }
+    .app { display: flex; flex-direction: column; height: 100dvh; }
+    header { display: flex; align-items: center; gap: 8px; padding: 8px 12px 6px; }
+    header h1 { font-size: 16px; margin: 0; flex: 1; letter-spacing: 0.04em; }
+    header button, .tools button { min-width: 48px; min-height: 44px; border-radius: 10px; border: 1px solid #6e4a2e; background: #3a2618; color: var(--ink); font: inherit; font-size: 15px; padding: 0 12px; }
+    header button:active, .tools button:active { background: #5a3a24; }
+    .stage { position: relative; flex: 1 1 46%; min-height: 240px; margin: 0 8px; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+    .stage canvas { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+    .panel { flex: 0 0 auto; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
+    #slots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+    .slot { min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; border-radius: 10px; border: 1px solid #5a3a24; background: #2a1c12; color: var(--ink); font: inherit; padding: 4px 2px; }
+    .slot .ic { font-size: 17px; line-height: 1.1; } .slot .nm { font-size: 12px; } .slot .cur { font-size: 10px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .slot.on { background: #5a3420; border-color: var(--acc); box-shadow: inset 0 -3px 0 var(--acc); }
+    #opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+    .opt { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; min-height: 112px; border-radius: 12px; border: 1px solid #5a3a24; background: #2a1c12; color: var(--ink); font: inherit; font-size: 13px; }
+    .opt canvas { max-width: 100%; height: auto !important; aspect-ratio: 1; border-radius: 8px; box-shadow: 0 0 0 1px #6e4a2e; }
+    .opt small { color: var(--mute); font-size: 10px; }
+    .opt.on { border-color: var(--acc); background: #4a2c1a; box-shadow: 0 0 0 2px var(--acc); }
+    .tools { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
+    .tools .grow { flex: 1; font-size: 11px; color: var(--mute); }
+    .notes { padding: 10px 14px 30px; max-width: 980px; font-size: 13px; color: #dccbb0; }
+    .notes h2 { font-size: 15px; margin: 16px 0 6px; color: var(--ink); }
+    .notes table { border-collapse: collapse; width: 100%; font-size: 12px; display: block; overflow-x: auto; }
+    html, body { overflow-x: hidden; }
+    .notes td, .notes th { border: 1px solid #4a3220; padding: 4px 6px; text-align: left; vertical-align: top; }
+    .notes code { color: #ffd8a8; }
+    /* landscape phone: stage left, panel right */
+    @media (orientation: landscape) and (max-height: 560px) {
+      .app { flex-direction: row; flex-wrap: wrap; }
+      header { width: 100%; padding: 4px 10px 2px; } header h1 { font-size: 14px; } header button { min-height: 38px; }
+      .stage { flex: 0 0 52%; height: calc(100dvh - 52px); margin: 0 6px 6px; }
+      .panel { flex: 1; height: calc(100dvh - 52px); overflow-y: auto; padding: 0 8px 8px 2px; }
+      .slot { min-height: 54px; } #opts { grid-template-columns: repeat(4, minmax(0, 1fr)); } .opt { min-height: 100px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header><h1>平民巡者 · 紙娃娃</h1><button id="pp" aria-label="暫停">❚❚</button><button id="reset">重設</button></header>
+    <div class="stage"><canvas id="view"></canvas></div>
+    <div class="panel">
+      <div id="slots"></div>
+      <div id="opts"></div>
+      <div class="tools"><button id="rand">🎲 隨機搭配</button><span class="grow"><span id="cur"></span><br>預覽每幀 <span id="ms">–</span> ms</span></div>
+    </div>
+  </div>
+  <div class="notes">
+    <h2>這是什麼</h2>
+    <p>巡者改成一個沒有名字的平民（宋 / 明鄉間麻布衣、頭巾），身上 6 個裝備欄：主手、副手、上身、下身、鞋子、手套。每件裝備都是幾片獨立的染色皮片，掛在遊戲現有骨架的關節上（主手掛前臂、副手掛後臂、上身掛軀幹與上臂、下身掛大腿小腿與腰、鞋子掛腳與小腿、手套掛前臂與拳）。點選即換，預覽循環：待機 → 主手攻擊 → 格擋，右上角小框是遊戲實際大小。遊戲本身沒有改動。</p>
+    <h2>資料表（之後可直接加屬性與招式）</h2>
+    <p>每件裝備是 <code>styles/pdoll.js</code> 的 <code>ITEMS</code> 一列：<code>{ slot, id, name, tint, moveset, plates(tint) }</code>。<code>plates</code> 回傳 <code>[{ bone, layer, def }]</code>：掛哪根骨頭、畫在哪一層（袖子蓋手臂、手套蓋袖子、靴子蓋褲管…）、皮片的程序化圖形。<code>tint</code> 是染色，換色不用重畫。之後加 <code>stats: { atk, guard, speed, stamina }</code> 就能接戰鬥數值；<code>moveset</code> 決定攻擊表。</p>
+    <h2>哪些武器需要自己的動作組</h2>
+    <table>
+      <tr><th>主手</th><th>動作組</th><th>工作量</th></tr>
+      <tr><td>赤手</td><td>現有礪岩流：礪拳二連、崩岩、震地、回砸</td><td>不需新動作</td></tr>
+      <tr><td>柴刀</td><td>已上線：斜劈 → 迴旋砍、掄劈（無護體）、劈地、反劈</td><td>5 個新姿勢（已完成）</td></tr>
+      <tr><td>木棍</td><td>棍：長距離戳、橫掃、撐地跳 —— 攻擊距離與判定完全不同</td><td>新動作組（4–5 姿勢）＋ 新判定</td></tr>
+      <tr><td>朴刀</td><td>長柄刀：雙手掄劈（借崩岩，但更慢更遠）、拖刀</td><td>新動作組（4 姿勢），起手與預警要重調</td></tr>
+      <tr><th>副手</th><th colspan="2">影響</th></tr>
+      <tr><td>竹盾</td><td colspan="2">格擋姿勢改舉盾；可加「盾擊」或提高格擋減傷 / 完美格擋窗口</td></tr>
+      <tr><td>短匕</td><td colspan="2">反手握：可加一招快速副手刺（需要副手攻擊輸入，或綁在二連第二段）</td></tr>
+      <tr><td>燈籠</td><td colspan="2">非武器：可做「照亮」—— 例如在霧港看穿羽的霧構；格擋時燈會晃</td></tr>
+    </table>
+    <p>上身 / 下身 / 鞋子 / 手套只換皮片、不影響動作（手套可換拳頭的打擊特效與音效：布纏＝悶響、鐵指虎＝金屬聲）。</p>
+    <h2>待決定</h2>
+    <ul>
+      <li><b>裝備有沒有數值？</b>純外觀（最簡單，不影響平衡）／ 小幅數值（攻、防、速、氣）／ 有取捨（例如皮甲防 +、速 −）。</li>
+      <li><b>武器類型會不會換招？</b>建議：只有「主手武器」換攻擊表，副手給一個小被動或一招；防具只換外觀＋小數值。每多一種武器類型 ≈ 多一套動作與 AI 對應的平衡測試。</li>
+      <li><b>裝備怎麼取得？</b>打贏每位鐘守掉落一件（劇情感最強）／ 島上商店用「鐘羽」換 ／ 開局就全開（純換裝玩法）。</li>
+      <li>要不要讓玩家自己染色（tint 已經支援）？性別 / 臉型要不要也做成可選？</li>
+    </ul>
+  </div>
+  <script>window.__errors = []; addEventListener('error', (e) => { window.__errors.push(String(e.message)); document.title = 'ERR ' + e.message; });</script>
+  <script type="module" src="pdollui.js"></script>
+</body>
+</html>
